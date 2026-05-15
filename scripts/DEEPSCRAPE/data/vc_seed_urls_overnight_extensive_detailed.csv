@@ -1,0 +1,284 @@
+source_type,region,firm_name,website,theme_bucket,priority,notes
+directory,Europe,Dealroom Deep Tech Europe,https://dealroom.co/guides/deep-tech-europe,Deep Tech,1,Deep tech Europe guide
+directory,Europe,Dealroom Europe Guide,https://dealroom.co/guides/europe,Europe ecosystem,1,European investor ecosystem research page
+directory,Europe,Invest Europe Find An Investor,https://www.investeurope.eu/about-private-equity/find-an-investor/,Europe legitimate investors,1,"Search by sector, stage, country"
+directory,Europe,Invest Europe Member Search,https://www.investeurope.eu/membership/member-search/,Europe legitimate members,1,Pan-European member search
+directory,Europe,OpenVC Europe Investors,https://www.openvc.app/investor-lists/venture-capital-firms-investors-europe,Europe broad,1,Europe venture capital list
+directory,Global,OpenVC AI/ML Investors,https://www.openvc.app/investor-lists/ai-investors,AI/ML,1,Theme-specific investor list
+directory,Global,OpenVC Biotech Investors,https://www.openvc.app/investor-lists/biotech-investors,Biotech,1,Theme-specific investor list
+directory,Global,OpenVC Climate Tech Investors,https://www.openvc.app/investor-lists/climate-tech-investors,Climate Tech,1,Theme-specific investor list
+directory,Global,OpenVC Early Stage Investors,https://www.openvc.app/investor-lists/early-stage,Early stage,1,"Pre-seed, seed, early Series A"
+directory,Global,OpenVC Fintech / Banking Apps Investors,https://www.openvc.app/investor-lists/fintech-investors,Fintech / Banking Apps,1,Theme-specific investor list
+directory,Global,OpenVC Investor Lists,https://www.openvc.app/investor-lists/,All,1,"Broad index by industry, stage, type, and location"
+directory,Global,OpenVC MedTech Investors,https://www.openvc.app/investor-lists/medtech-investors,MedTech,1,Theme-specific investor list
+directory,Global,OpenVC Quantum Computing Investors,https://www.openvc.app/investor-lists/quantum-computing-investors,Quantum Computing,1,Theme-specific investor list
+directory,Global,OpenVC Robotics Investors,https://www.openvc.app/investor-lists/robotics-investors,Robotics,1,Theme-specific investor list
+directory,UAE,DIFC FinTech Hive Programmes,https://www.innovationhub.difc.ae/accelerators,Fintech/Regtech/Insurtech,1,MEASA financial startup programmes
+directory,UAE,DIFC Innovation Hub,https://www.difc.com/ecosystem/innovation-hub,Fintech/Regtech/Insurtech,1,Dubai financial innovation ecosystem
+directory,UAE,Hub71 Investors,https://www.hub71.com/investors,UAE investors,1,Abu Dhabi ecosystem investors
+directory,UAE,UAE Official Business Incubators,https://u.ae/en/information-and-services/business/business-incubators,UAE incubators,1,Official UAE incubator sources
+directory,UK,Innovate UK Investor Partners,https://iuk-business-connect.org.uk/directory-investor-partners/,Innovation finance,1,Selected investor partners by sector/stage/location
+directory,UK,London Venture Capital Network Partner Firms,https://www.londonvcnetwork.com/partnerfirms,London VC ecosystem,1,"VC firms, family offices, ecosystem partners"
+directory,UK,OpenVC UK Investors,https://www.openvc.app/country/UK,UK broad,1,UK active investor list
+directory,UK,UK Private Capital Member Directory,https://www.ukprivatecapital.co.uk/membership/member-directory.html,UK legitimate members,1,UK private capital member directory
+directory,US,OpenVC USA Investors,https://www.openvc.app/country/USA,US broad,1,USA active investor list
+directory,Europe,Dealroom Reports,https://dealroom.co/reports,Reports,2,Reports by ecosystem and sector
+directory,Europe,EIT Climate-KIC,https://www.climate-kic.org,Climate Tech|Sustainability|Energy,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,EIT Digital,https://www.eitdigital.eu,AI/ML|B2B SaaS|Deep Tech|Cybersecurity,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,EIT Health,https://eithealth.eu,HealthTech|MedTech|Biotech,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,EIT Urban Mobility,https://www.eiturbanmobility.eu,Mobility|Transport|Climate Tech,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,FT/Statista Europe Startup Hubs Ranking,https://rankings.ft.com/incubator-accelerator-programmes-europe,Europe accelerators/incubators,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,Rockstart,https://www.rockstart.com,Climate Tech|HealthTech|AgriFood|Energy,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,Startup Wise Guys,https://startupwiseguys.com,B2B SaaS|Fintech|Cybersecurity|AI/ML,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,Station F,https://stationf.co,AI/ML|B2B SaaS|Fintech|Climate|Consumer,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,UnternehmerTUM,https://www.unternehmertum.de,Deep Tech|AI/ML|Climate|Robotics,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,YES!Delft,https://www.yesdelft.com,Deep Tech|Robotics|Climate|MedTech,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Global,OpenVC AI Agents / Applied AI Investors,https://www.openvc.app/investor-lists/ai-investors,AI Agents / Applied AI,2,Theme-specific investor list
+directory,Global,OpenVC Aerospace / SpaceTech Investors,https://www.openvc.app/investor-lists/aerospace-investors,Aerospace / SpaceTech,2,Theme-specific investor list
+directory,Global,OpenVC AgriFood Investors,https://www.openvc.app/investor-lists/agtech-investors,AgriFood,2,Theme-specific investor list
+directory,Global,OpenVC B2B SaaS Investors,https://www.openvc.app/investor-lists/saas-investors,B2B SaaS,2,Theme-specific investor list
+directory,Global,OpenVC Cleantech Investors,https://www.openvc.app/investor-lists/cleantech-investors,Cleantech,2,Theme-specific investor list
+directory,Global,OpenVC Consumer Investors,https://www.openvc.app/investor-lists/consumer-investors,Consumer,2,Theme-specific investor list
+directory,Global,OpenVC Creator Economy Investors,https://www.openvc.app/investor-lists/creator-economy-investors,Creator Economy,2,Theme-specific investor list
+directory,Global,OpenVC Cybersecurity / Fraud / Identity Investors,https://www.openvc.app/investor-lists/cybersecurity-investors,Cybersecurity / Fraud / Identity,2,Theme-specific investor list
+directory,Global,OpenVC Data Infrastructure Investors,https://www.openvc.app/investor-lists/data-infrastructure-investors,Data Infrastructure,2,Theme-specific investor list
+directory,Global,OpenVC Deep Tech Investors,https://www.openvc.app/investor-lists/deeptech-investors,Deep Tech,2,Theme-specific investor list
+directory,Global,OpenVC Developer Tools Investors,https://www.openvc.app/investor-lists/devtools-investors,Developer Tools,2,Theme-specific investor list
+directory,Global,OpenVC EdTech Investors,https://www.openvc.app/investor-lists/edtech-investors,EdTech,2,Theme-specific investor list
+directory,Global,OpenVC Enterprise Software Investors,https://www.openvc.app/investor-lists/enterprise-software-investors,Enterprise Software,2,Theme-specific investor list
+directory,Global,OpenVC FoodTech Investors,https://www.openvc.app/investor-lists/foodtech-investors,FoodTech,2,Theme-specific investor list
+directory,Global,OpenVC Future of Work Investors,https://www.openvc.app/investor-lists/future-of-work-investors,Future of Work,2,Theme-specific investor list
+directory,Global,OpenVC Gaming Investors,https://www.openvc.app/investor-lists/gaming-investors,Gaming,2,Theme-specific investor list
+directory,Global,OpenVC Generative AI Investors,https://www.openvc.app/investor-lists/generative-ai-investors,Generative AI,2,Theme-specific investor list
+directory,Global,OpenVC Genomics Investors,https://www.openvc.app/investor-lists/genomics-investors,Genomics,2,Theme-specific investor list
+directory,Global,OpenVC GovTech Investors,https://www.openvc.app/investor-lists/govtech-investors,GovTech,2,Theme-specific investor list
+directory,Global,OpenVC HealthTech / Digital Health Investors,https://www.openvc.app/investor-lists/healthtech-investors,HealthTech / Digital Health,2,Theme-specific investor list
+directory,Global,OpenVC InsurTech Investors,https://www.openvc.app/investor-lists/insurtech-investors,InsurTech,2,Theme-specific investor list
+directory,Global,OpenVC LegalTech Investors,https://www.openvc.app/investor-lists/legaltech-investors,LegalTech,2,Theme-specific investor list
+directory,Global,OpenVC Marketplace Investors,https://www.openvc.app/investor-lists/marketplace-investors,Marketplace,2,Theme-specific investor list
+directory,Global,OpenVC Materials Investors,https://www.openvc.app/investor-lists/materials-investors,Materials,2,Theme-specific investor list
+directory,Global,OpenVC Medical Devices Investors,https://www.openvc.app/investor-lists/medical-devices-investors,Medical Devices,2,Theme-specific investor list
+directory,Global,OpenVC Mobility / Transport Investors,https://www.openvc.app/investor-lists/mobility-investors,Mobility / Transport,2,Theme-specific investor list
+directory,Global,OpenVC PropTech Investors,https://www.openvc.app/investor-lists/proptech-investors,PropTech,2,Theme-specific investor list
+directory,Global,OpenVC RegTech Investors,https://www.openvc.app/investor-lists/regtech-investors,RegTech,2,Theme-specific investor list
+directory,Global,OpenVC Semiconductors Investors,https://www.openvc.app/investor-lists/semiconductor-investors,Semiconductors,2,Theme-specific investor list
+directory,Global,OpenVC Series A Investors,https://www.openvc.app/investor-lists/series-a-investors,Series A,2,Series A investor list
+directory,Global,OpenVC Sustainability / Energy Investors,https://www.openvc.app/investor-lists/energy-investors,Sustainability / Energy,2,Theme-specific investor list
+directory,Global,OpenVC Tech / Infrastructure Investors,https://www.openvc.app/investor-lists/tech-investors,Tech / Infrastructure,2,Theme-specific investor list
+directory,Global,OpenVC WealthTech Investors,https://www.openvc.app/investor-lists/wealthtech-investors,WealthTech,2,Theme-specific investor list
+directory,UAE,Dtec,https://dtec.ae,AI/ML|Fintech|B2B SaaS|Consumer,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UAE,Dubai Future Accelerators,https://www.dubaifuture.ae/initiatives/dubai-future-accelerators,AI/ML|GovTech|Climate|HealthTech,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UAE,Hub71 Startups,https://www.hub71.com/startups,AI/ML|Fintech|Climate|Life Sciences,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UAE,Sheraa,https://sheraa.ae,AI/ML|Climate|EdTech|Consumer,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UAE,in5,https://infive.ae,AI/ML|B2B SaaS|Consumer|Media,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UAE,startAD,https://startad.ae,AI/ML|Climate|HealthTech|B2B SaaS,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UK,Carbon13,https://carbonthirteen.com,Climate Tech|Sustainability|Deep Tech,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UK,Entrepreneur First,https://www.joinef.com,AI/ML|Deep Tech|Robotics|Bio-inspired AI,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UK,Founders Factory,https://foundersfactory.com,AI/ML|Fintech|HealthTech|Climate|Consumer,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UK,SETsquared,https://www.setsquared.co.uk,Deep Tech|MedTech|Climate|AI/ML,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UK,Sustainable Ventures,https://www.sustainableventures.co.uk,Climate Tech|Sustainability|Energy,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,UK,VC Beast London Directory,https://vcbeast.com/vc-firms/city/london-uk,London VC,2,London VC directory
+directory,UK,Zinc,https://www.zinc.vc,HealthTech|Climate|Future of Work|AI/ML,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,US,Berkeley SkyDeck,https://skydeck.berkeley.edu,AI/ML|Deep Tech|MedTech|B2B SaaS,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,US,HAX,https://hax.co,Robotics|Hardware|Deep Tech|Climate,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,US,IndieBio,https://indiebio.co,Biotech|HealthTech|Climate,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,US,SOSV,https://sosv.com,Deep Tech|Climate|Biotech|Hardware,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,US,Techstars Accelerators,https://www.techstars.com/accelerators,All themes,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,US,Y Combinator Companies,https://www.ycombinator.com/companies,All themes,2,Ecosystem/accelerator source for high-impact theme coverage
+directory,Europe,Mordor Europe VC Company List,https://www.mordorintelligence.com/industry-reports/europe-venture-capital-market/companies,Existing expanded firm/directory seed,3,From prior expanded seed file
+directory,UAE,UAE Government Business Incubators,https://u.ae/en/information-and-services/business/business-incubators,Existing expanded firm/directory seed,3,From prior expanded seed file
+directory,UK,London VC Network Partner Firms,https://www.londonvcnetwork.com/partnerfirms,Existing expanded firm/directory seed,3,From prior expanded seed file
+directory,UK,OpenVC London Investors,https://www.openvc.app/investor-lists/venture-capital-firms-investors-london,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Alven,https://www.alven.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,BEK Ventures,https://bekventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Breega,https://www.breega.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Change Ventures,https://changeventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Cherry Ventures,https://cherry.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Creandum,https://www.creandum.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Credo Ventures,https://www.credoventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Daphni,https://daphni.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,EIT Digital Accelerator,https://www.eitdigital.eu,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,EQT Ventures,https://eqtventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Early Game Ventures,https://earlygame.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Earlybird,https://earlybird.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Elaia,https://www.elaia.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Eleven Ventures,https://www.11.me,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Eurazeo,https://www.eurazeo.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,FRST,https://www.frst.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Fil Rouge Capital,https://filrougecapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Flashpoint Venture Capital,https://flashpointvc.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,HV Capital,https://www.hvcapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Heartcore Capital,https://www.heartcore.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,HighTechXL,https://www.hightechxl.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Icebreaker.vc,https://www.icebreaker.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Inventure,https://www.inventure.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Karma Ventures,https://karma.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Kima Ventures,https://www.kimaventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,LAUNCHub Ventures,https://launchub.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Lakestar,https://lakestar.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Lifeline Ventures,https://www.lifelineventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Maki.vc,https://maki.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,OpenOcean,https://www.openocean.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Partech,https://partechpartners.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Plug and Play EMEA,https://www.plugandplaytechcenter.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Point Nine,https://www.pointnine.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Practica Capital,https://practica.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Presto Ventures,https://www.prestoventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Project A,https://www.project-a.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,RTP Global,https://www.rtp.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Seed Capital Denmark,https://seedcapital.dk,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Speedinvest,https://www.speedinvest.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Startup Autobahn,https://startup-autobahn.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Superangel,https://superangel.io,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,TechFounders,https://www.techfounders.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Tera Ventures,https://www.tera.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,Ventech,https://www.ventechvc.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,byFounders,https://byfounders.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,Europe,imec.istart,https://www.imecistart.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,BECO Capital,https://www.becocapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,DIFC Innovation Hub,https://www.difc.ae/business/innovation,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Dubai Angel Investors,https://www.dubaiangelinvestors.me,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,EQ2 Ventures,https://eq2.ventures,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,FasterCapital,https://fastercapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Flat6Labs,https://flat6labs.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Further Ventures,https://further.ae,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Global Millennial Capital,https://www.globalmillennialcapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Global Ventures,https://www.global.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Hub71,https://www.hub71.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Iliad Partners,https://www.iliad-partners.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Intelak Hub,https://intelak.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Middle East Venture Partners,https://www.mevp.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Mubadala Ventures,https://www.mubadala.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Nuwa Capital,https://www.nuwa.capital,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Outliers VC,https://outliers.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Plus VC,https://www.plus.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Shorooq Partners,https://www.shorooq.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,VentureSouq,https://www.venturesouq.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Wamda Capital,https://www.wamda.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UAE,Womena,https://womena.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,20VC,https://www.20vc.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Ada Ventures,https://www.adaventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Air Street Capital,https://www.airstreet.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,AlbionVC,https://albion.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Amadeus Capital Partners,https://www.amadeuscapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Angel Academe,https://www.angelacademe.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Antler UK,https://www.antler.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Archangels,https://www.archangels.co.uk,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Atomico,https://www.atomico.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,BGF,https://www.bgf.co.uk,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Balderton Capital,https://www.balderton.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Barclays Eagle Labs,https://labs.uk.barclays,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Bethnal Green Ventures,https://bethnalgreenventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Cambridge Angels,https://www.cambridgeangels.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Cambridge Innovation Capital,https://www.cic.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Connect Ventures,https://www.connectventures.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Crane Venture Partners,https://www.crane.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Dawn Capital,https://www.dawncapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Episode 1,https://episode1.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Fabric Ventures,https://www.fabric.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Felix Capital,https://www.felixcap.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Forward Partners,https://forwardpartners.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Future Planet Capital,https://futureplanetcapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Green Angel Syndicate,https://www.greenangelsyndicate.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Hoxton Ventures,https://www.hoxtonventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,IQ Capital,https://www.iqcapital.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Index Ventures,https://www.indexventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Kindred Capital,https://kindredcapital.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Latitude,https://latitudeventures.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Level39,https://www.level39.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,LocalGlobe,https://localglobe.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,London & Partners Business Growth Programme,https://www.businessgrowth.london,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,MMC Ventures,https://www.mmc.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Minerva Business Angels,https://minerva.uk.net,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Molten Ventures,https://www.moltenventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,NatWest Accelerator,https://www.natwest.com/business/business-services/entrepreneur-accelerator.html,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,NorthInvest,https://www.northinvest.co.uk,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Northzone,https://www.northzone.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Notion Capital,https://www.notion.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Octopus Ventures,https://octopusventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Oxford Innovation Finance / OION,https://www.oxfordinnovationfinance.co.uk,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Oxford Science Enterprises,https://oxfordscienceenterprises.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Parkwalk Advisors,https://parkwalkadvisors.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Passion Capital,https://www.passioncapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Playfair Capital,https://www.playfair.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Plural,https://pluralplatform.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,QVentures,https://www.qventures.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,SFC Capital,https://sfccapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Seedcamp,https://seedcamp.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Startupbootcamp,https://www.startupbootcamp.org,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Stride VC,https://stride.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,Techstars London,https://www.techstars.com/accelerators/london,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,UK,firstminute capital,https://www.firstminute.capital,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,500 Global,https://500.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,AI Fund,https://www.aifund.ai,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Accel,https://www.accel.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Alchemist Accelerator,https://www.alchemistaccelerator.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Alliance of Angels,https://www.allianceofangels.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Alumni Ventures,https://www.av.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Andreessen Horowitz,https://a16z.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,AngelList,https://www.angellist.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Backstage Capital,https://backstagecapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Band of Angels,https://www.bandangels.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Battery Ventures,https://www.battery.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Benchmark,https://www.benchmark.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Bessemer Venture Partners,https://www.bvp.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,BoxGroup,https://boxgroup.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Breakthrough Energy Ventures,https://www.breakthroughenergy.org/our-work/breakthrough-energy-ventures,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Coatue,https://www.coatue.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Collaborative Fund,https://www.collaborativefund.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Cowboy Ventures,https://cowboy.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Craft Ventures,https://www.craftventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,DCVC,https://www.dcvc.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Felicis,https://www.felicis.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Fifty Years,https://fiftyyears.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,First Round Capital,https://firstround.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Floodgate,https://floodgate.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Forerunner Ventures,https://www.forerunnerventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Founders Fund,https://foundersfund.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Foundry,https://foundry.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Gaingels,https://gaingels.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,General Catalyst,https://www.generalcatalyst.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Golden Seeds,https://goldenseeds.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Greylock,https://greylock.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Harlem Capital,https://harlem.capital,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Homebrew,https://homebrew.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Hustle Fund,https://www.hustlefund.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,IVP,https://www.ivp.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Initialized Capital,https://initialized.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Insight Partners,https://www.insightpartners.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Keiretsu Forum,https://www.keiretsuforum.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Khosla Ventures,https://www.khoslaventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Kleiner Perkins,https://www.kleinerperkins.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Launchpad Venture Group,https://www.launchpadventuregroup.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Lerer Hippeau,https://www.lererhippeau.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Lightspeed Venture Partners,https://lsvp.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Lowercarbon Capital,https://lowercarboncapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Lux Capital,https://www.luxcapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,M13,https://m13.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,MassChallenge,https://masschallenge.org,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Mayfield,https://www.mayfield.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Menlo Ventures,https://menlovc.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,NEA,https://www.nea.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,NFX,https://www.nfx.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,New York Angels,https://www.newyorkangels.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Obvious Ventures,https://obvious.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Pear VC,https://pear.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Precursor Ventures,https://precursorvc.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Primary Venture Partners,https://www.primary.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Redpoint Ventures,https://www.redpoint.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Sand Hill Angels,https://www.sandhillangels.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Sapphire Ventures,https://sapphireventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Sequoia Capital,https://www.sequoiacap.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Slow Ventures,https://slow.co,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Soma Capital,https://www.somacap.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Spark Capital,https://www.sparkcapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Susa Ventures,https://www.susaventures.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Sway Ventures,https://swayvc.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Tech Coast Angels,https://www.techcoastangels.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Thrive Capital,https://thrivecap.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Tiger Global,https://www.tigerglobal.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Uncork Capital,https://uncorkcapital.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Union Square Ventures,https://www.usv.com,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Village Global,https://www.villageglobal.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Wing VC,https://wing.vc,Existing expanded firm/directory seed,3,From prior expanded seed file
+firm,US,Y Combinator,https://www.ycombinator.com,Existing expanded firm/directory seed,3,From prior expanded seed file

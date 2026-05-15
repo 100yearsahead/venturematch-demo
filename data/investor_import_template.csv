@@ -1,0 +1,2 @@
+source_platform,entity_type,firm_name,website,region,headquarters,geo_focus,stage_focus,theme_hint,check_size_min_usd_k,check_size_max_usd_k,fund_size_usd_m,lead_investor,portfolio_companies,notable_partners,source_url,evidence_snippet,notes
+OpenVC,VC,Example Ventures,https://example.com,UK,London,UK|Europe,Pre-seed|Seed,AI/ML|B2B SaaS,100,1000,,,,,https://source.example/profile,We invest in AI-first B2B software companies.,Template row. Replace with real export data.

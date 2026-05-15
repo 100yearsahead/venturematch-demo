@@ -1,0 +1,948 @@
+
+"""
+VentureMatch Intelligence — Card Game UI Version
+
+Main change:
+    This version looks more like a product.
+    It has a rounded sidebar, big typography, and card-game style VC match cards.
+
+Data loading:
+    If data/vc_profiles_generated.csv exists, the app uses it.
+    Otherwise it uses data/vc_profiles_demo.csv.
+
+So you can run the app immediately, then run the scraper separately.
+"""
+
+import json
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+from src.llm_extract import extract_with_optional_ollama
+from src.matcher import rank_vcs
+from src.theme_taxonomy import THEME_KEYS, DISPLAY_NAMES
+
+
+st.set_page_config(
+    page_title="VentureMatch Intelligence",
+    page_icon="◇",
+    layout="wide",
+)
+
+
+# -------------------------------------------------------------------
+# Visual design
+# -------------------------------------------------------------------
+st.markdown("""
+<style>
+    :root {
+        --bg: #070A13;
+        --panel: rgba(12, 18, 34, 0.92);
+        --panel-2: rgba(20, 29, 54, 0.92);
+        --line: rgba(148, 163, 184, 0.20);
+        --text: #F8FAFC;
+        --muted: #94A3B8;
+        --blue: #60A5FA;
+        --violet: #A78BFA;
+        --cyan: #22D3EE;
+        --green: #34D399;
+        --yellow: #FBBF24;
+        --red: #FB7185;
+    }
+
+    .stApp {
+        background:
+            radial-gradient(circle at top left, rgba(96, 165, 250, 0.16), transparent 28%),
+            radial-gradient(circle at top right, rgba(167, 139, 250, 0.16), transparent 28%),
+            linear-gradient(180deg, #060914 0%, #0B1020 50%, #070A13 100%);
+        color: var(--text);
+    }
+
+    section[data-testid="stSidebar"] {
+        background: rgba(7, 10, 19, 0.82);
+        border-right: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    section[data-testid="stSidebar"] > div {
+        padding-top: 24px;
+    }
+
+    .sidebar-card {
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 26px;
+        padding: 18px;
+        background: linear-gradient(180deg, rgba(15,23,42,0.92), rgba(15,23,42,0.66));
+        box-shadow: 0 24px 80px rgba(0,0,0,0.18);
+        margin-bottom: 18px;
+    }
+
+    .side-logo {
+        font-size: 28px;
+        font-weight: 950;
+        letter-spacing: -0.05em;
+        color: #F8FAFC;
+        line-height: 1;
+    }
+
+    .side-sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .side-nav-item {
+        padding: 11px 13px;
+        border-radius: 16px;
+        color: #CBD5E1;
+        margin: 7px 0;
+        border: 1px solid transparent;
+        background: rgba(15,23,42,0.35);
+        font-weight: 650;
+    }
+
+    .side-nav-item.active {
+        background: linear-gradient(135deg, rgba(96,165,250,0.22), rgba(167,139,250,0.18));
+        border: 1px solid rgba(96,165,250,0.28);
+        color: #F8FAFC;
+    }
+
+    .block-container {
+        padding-top: 2.2rem;
+        padding-bottom: 5rem;
+        max-width: 1400px;
+    }
+
+    div[data-testid="stButton"] button {
+        border-radius: 999px !important;
+        border: 1px solid rgba(96,165,250,0.35) !important;
+        background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
+        color: white !important;
+        font-weight: 800 !important;
+        padding: 0.72rem 1.1rem !important;
+        box-shadow: 0 14px 32px rgba(37,99,235,0.25);
+    }
+
+    div[data-testid="stTextArea"] textarea,
+    div[data-testid="stTextInput"] input,
+    div[data-testid="stSelectbox"] div {
+        border-radius: 18px !important;
+    }
+
+    .hero {
+        position: relative;
+        padding: 34px 36px;
+        border-radius: 34px;
+        background:
+            linear-gradient(135deg, rgba(15,23,42,0.94), rgba(30,41,59,0.72)),
+            radial-gradient(circle at 85% 20%, rgba(34,211,238,0.20), transparent 25%);
+        border: 1px solid rgba(148,163,184,0.22);
+        box-shadow: 0 30px 100px rgba(0,0,0,0.26);
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(96,165,250,0.13);
+        border: 1px solid rgba(96,165,250,0.28);
+        color: #BFDBFE;
+        font-weight: 800;
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    .hero h1 {
+        color: #F8FAFC;
+        font-size: 58px;
+        letter-spacing: -0.065em;
+        margin: 0;
+        line-height: 0.96;
+        max-width: 900px;
+    }
+
+    .hero p {
+        color: #CBD5E1;
+        font-size: 18px;
+        max-width: 850px;
+        margin-top: 16px;
+        line-height: 1.55;
+    }
+
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 18px 0 26px;
+    }
+
+    .metric-card {
+        padding: 18px;
+        border-radius: 24px;
+        background: rgba(15,23,42,0.76);
+        border: 1px solid rgba(148,163,184,0.18);
+        color: #E5E7EB;
+        min-height: 105px;
+        box-shadow: 0 18px 60px rgba(0,0,0,0.16);
+    }
+
+    .metric-card .label {
+        color: #94A3B8;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        font-weight: 800;
+    }
+
+    .metric-card .value {
+        color: #F8FAFC;
+        font-size: 30px;
+        font-weight: 950;
+        letter-spacing: -0.04em;
+        margin-top: 7px;
+    }
+
+    .metric-card .note {
+        color: #94A3B8;
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    .match-card {
+        position: relative;
+        padding: 22px;
+        border-radius: 34px;
+        background:
+            linear-gradient(160deg, rgba(15,23,42,0.96), rgba(17,24,39,0.96)),
+            radial-gradient(circle at 100% 0%, rgba(96,165,250,0.15), transparent 30%);
+        border: 1px solid rgba(148,163,184,0.20);
+        color: #E5E7EB;
+        box-shadow: 0 24px 70px rgba(0,0,0,0.24);
+        margin-bottom: 18px;
+        overflow: hidden;
+    }
+
+    .grade-badge {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 82px;
+        height: 82px;
+        border-radius: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 44px;
+        font-weight: 1000;
+        color: #020617;
+        background: linear-gradient(135deg, #FBBF24, #FDE68A);
+        box-shadow: 0 18px 45px rgba(251,191,36,0.20);
+    }
+
+    .match-title {
+        font-size: 31px;
+        color: #F8FAFC;
+        font-weight: 950;
+        letter-spacing: -0.045em;
+        padding-right: 105px;
+        line-height: 1;
+    }
+
+    .score-line {
+        font-size: 17px;
+        color: #CBD5E1;
+        margin-top: 10px;
+        font-weight: 700;
+    }
+
+    .big-score {
+        color: #22D3EE;
+        font-size: 26px;
+        font-weight: 950;
+    }
+
+    .pill {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: rgba(96,165,250,0.13);
+        color: #BFDBFE;
+        border: 1px solid rgba(96,165,250,0.30);
+        margin-right: 6px;
+        margin-bottom: 7px;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .gap-pill {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: rgba(251,191,36,0.11);
+        color: #FDE68A;
+        border: 1px solid rgba(251,191,36,0.26);
+        margin-right: 6px;
+        margin-bottom: 7px;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .score-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+        margin: 17px 0;
+    }
+
+    .mini-score {
+        border-radius: 18px;
+        padding: 12px;
+        background: rgba(2,6,23,0.34);
+        border: 1px solid rgba(148,163,184,0.14);
+    }
+
+    .mini-score .mini-label {
+        color: #94A3B8;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 850;
+    }
+
+    .mini-score .mini-value {
+        color: #F8FAFC;
+        font-size: 20px;
+        font-weight: 950;
+        margin-top: 4px;
+    }
+
+    .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 7px 0;
+    }
+
+    .bar-label {
+        width: 140px;
+        color: #CBD5E1;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .bar-bg {
+        flex: 1;
+        height: 10px;
+        background: rgba(148,163,184,0.20);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        height: 10px;
+        background: linear-gradient(90deg, #22D3EE, #A78BFA);
+        border-radius: 999px;
+    }
+
+    .bar-score {
+        color: #F8FAFC;
+        font-size: 12px;
+        width: 42px;
+        font-weight: 800;
+    }
+
+    .muted {
+        color: #94A3B8;
+        font-size: 13px;
+    }
+
+    @media (max-width: 1000px) {
+        .stat-grid, .score-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero h1 {
+            font-size: 42px;
+        }
+    }
+</style>
+""", unsafe_allow_html=True)
+
+
+
+# -------------------------------------------------------------------
+# Minimal premium UI override
+# -------------------------------------------------------------------
+st.markdown("""
+<style>
+    .stApp {
+        background:
+            radial-gradient(circle at top left, rgba(74, 99, 245, 0.08), transparent 30%),
+            linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
+        color: #0f172a !important;
+    }
+
+    .block-container {
+        max-width: 1440px !important;
+        padding-top: 1.8rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        letter-spacing: -0.035em !important;
+        color: #0f172a !important;
+    }
+
+    section[data-testid="stSidebar"] {
+        background: rgba(255, 255, 255, 0.78) !important;
+        backdrop-filter: blur(18px);
+        border-right: 1px solid rgba(226, 232, 240, 0.9) !important;
+    }
+
+    section[data-testid="stSidebar"] > div {
+        padding: 1.25rem 1rem !important;
+    }
+
+    .sidebar-card {
+        border: 1px solid rgba(226, 232, 240, 0.9) !important;
+        border-radius: 24px !important;
+        padding: 16px !important;
+        background: rgba(255, 255, 255, 0.86) !important;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04) !important;
+        margin-bottom: 14px !important;
+    }
+
+    .side-logo {
+        color: #0f172a !important;
+        font-size: 22px !important;
+        font-weight: 900 !important;
+        letter-spacing: -0.05em !important;
+    }
+
+    .side-sub {
+        color: #64748b !important;
+        font-size: 12px !important;
+    }
+
+    .side-nav-item {
+        border-radius: 14px !important;
+        color: #64748b !important;
+        background: transparent !important;
+        padding: 10px 12px !important;
+        font-weight: 700 !important;
+    }
+
+    .side-nav-item.active {
+        background: #0f172a !important;
+        color: white !important;
+        border: none !important;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
+    }
+
+    div[data-testid="stButton"] button {
+        border-radius: 999px !important;
+        border: 1px solid #0f172a !important;
+        background: #0f172a !important;
+        color: white !important;
+        font-weight: 800 !important;
+        padding: 0.68rem 1.1rem !important;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
+        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease !important;
+    }
+
+    div[data-testid="stButton"] button:hover {
+        transform: translateY(-1px);
+        background: #1e293b !important;
+        box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16) !important;
+    }
+
+    div[data-testid="stTextArea"] textarea,
+    div[data-testid="stTextInput"] input {
+        border-radius: 24px !important;
+        border: 1px solid #e2e8f0 !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        color: #0f172a !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    div[data-testid="stTextArea"] textarea:focus,
+    div[data-testid="stTextInput"] input:focus {
+        border-color: #94a3b8 !important;
+        box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.18) !important;
+    }
+
+    .hero {
+        padding: 32px 34px !important;
+        border-radius: 34px !important;
+        background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(248,250,252,0.92)) !important;
+        border: 1px solid rgba(226, 232, 240, 0.95) !important;
+        box-shadow: 0 24px 80px rgba(15, 23, 42, 0.07) !important;
+        margin-bottom: 20px !important;
+    }
+
+    .eyebrow {
+        background: #eef2ff !important;
+        color: #4f46e5 !important;
+        border: 1px solid #e0e7ff !important;
+        border-radius: 999px !important;
+        font-size: 11px !important;
+        letter-spacing: 0.12em !important;
+    }
+
+    .hero h1 {
+        color: #0f172a !important;
+        font-size: clamp(2.4rem, 5vw, 4.5rem) !important;
+        letter-spacing: -0.075em !important;
+        line-height: 0.95 !important;
+        max-width: 920px !important;
+    }
+
+    .hero p {
+        color: #64748b !important;
+        font-size: 16px !important;
+        max-width: 760px !important;
+        line-height: 1.65 !important;
+    }
+
+    .stat-grid {
+        gap: 12px !important;
+        margin: 16px 0 24px !important;
+    }
+
+    .metric-card {
+        border-radius: 26px !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        border: 1px solid rgba(226, 232, 240, 0.95) !important;
+        color: #0f172a !important;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.045) !important;
+        min-height: 96px !important;
+    }
+
+    .metric-card .label {
+        color: #94a3b8 !important;
+        font-size: 11px !important;
+        letter-spacing: 0.11em !important;
+    }
+
+    .metric-card .value {
+        color: #0f172a !important;
+        font-size: 28px !important;
+        letter-spacing: -0.055em !important;
+    }
+
+    .metric-card .note {
+        color: #64748b !important;
+    }
+
+    .match-card {
+        border-radius: 32px !important;
+        background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.96)) !important;
+        border: 1px solid rgba(226, 232, 240, 0.95) !important;
+        color: #0f172a !important;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.075) !important;
+        margin-bottom: 16px !important;
+        transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease !important;
+    }
+
+    .match-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(148, 163, 184, 0.9) !important;
+        box-shadow: 0 26px 80px rgba(15, 23, 42, 0.11) !important;
+    }
+
+    .match-title {
+        color: #0f172a !important;
+        font-size: 28px !important;
+        letter-spacing: -0.055em !important;
+    }
+
+    .score-line {
+        color: #64748b !important;
+        font-size: 14px !important;
+    }
+
+    .big-score {
+        color: #0f172a !important;
+        font-size: 24px !important;
+    }
+
+    .grade-badge {
+        width: 72px !important;
+        height: 72px !important;
+        border-radius: 24px !important;
+        background: #0f172a !important;
+        color: white !important;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16) !important;
+        font-size: 38px !important;
+    }
+
+    .pill {
+        background: #eef2ff !important;
+        color: #4338ca !important;
+        border: 1px solid #e0e7ff !important;
+        font-weight: 700 !important;
+    }
+
+    .gap-pill {
+        background: #fffbeb !important;
+        color: #b45309 !important;
+        border: 1px solid #fde68a !important;
+        font-weight: 700 !important;
+    }
+
+    .mini-score {
+        background: #f8fafc !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 18px !important;
+    }
+
+    .mini-score .mini-label {
+        color: #94a3b8 !important;
+    }
+
+    .mini-score .mini-value {
+        color: #0f172a !important;
+    }
+
+    .muted {
+        color: #64748b !important;
+    }
+
+    .bar-label {
+        color: #475569 !important;
+    }
+
+    .bar-bg {
+        background: #e2e8f0 !important;
+    }
+
+    .bar-fill {
+        background: #0f172a !important;
+    }
+
+    .bar-score {
+        color: #0f172a !important;
+    }
+
+    button[data-baseweb="tab"] {
+        border-radius: 999px !important;
+        padding: 8px 14px !important;
+        color: #64748b !important;
+        font-weight: 700 !important;
+    }
+
+    button[data-baseweb="tab"][aria-selected="true"] {
+        background: #0f172a !important;
+        color: white !important;
+    }
+
+    div[data-baseweb="tab-list"] {
+        gap: 8px !important;
+        border-bottom: none !important;
+        margin-bottom: 1rem !important;
+    }
+
+    div[data-testid="stDataFrame"] {
+        border-radius: 24px !important;
+        overflow: hidden !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.04) !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+
+
+
+
+# -------------------------------------------------------------------
+# Sidebar
+# -------------------------------------------------------------------
+with st.sidebar:
+    st.markdown("""
+    <div class="sidebar-card">
+      <div class="side-logo">◇ VentureMatch</div>
+      <div class="side-sub">Investor matching OS</div>
+    </div>
+    <div class="sidebar-card">
+      <div class="side-nav-item active">Search</div>
+      <div class="side-nav-item">Get app</div>
+      <div class="side-nav-item">Write</div>
+      <div class="side-nav-item">Notifications</div>
+    </div>
+    <div class="sidebar-card">
+      <div class="side-sub">Signed in as</div>
+      <div style="font-weight:900;color:#F8FAFC;margin-top:4px;">Omari March</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    data_mode = st.radio(
+        "Database",
+        ["Auto", "Demo only", "Generated only"],
+        help="Auto uses generated scraped data if available, otherwise demo data.",
+    )
+
+    st.markdown("### Build database")
+    st.caption("Run this in PowerShell, not inside the UI:")
+    st.code("python scripts/build_vc_database.py --minutes 30 --max-firms 150 --include-directories")
+
+
+# -------------------------------------------------------------------
+# Data loading
+# -------------------------------------------------------------------
+generated_path = Path("data/vc_profiles_generated.csv")
+demo_path = Path("data/vc_profiles_demo.csv")
+
+if data_mode == "Generated only":
+    data_path = generated_path
+elif data_mode == "Demo only":
+    data_path = demo_path
+else:
+    data_path = generated_path if generated_path.exists() else demo_path
+
+if not data_path.exists():
+    st.error(f"Could not find database: {data_path}")
+    st.stop()
+
+vc_df = pd.read_csv(data_path)
+
+# Ensure numeric fields are safe.
+numeric_cols = [
+    "check_size_min_usd_k", "check_size_max_usd_k", "confidence_score",
+    "stage_pre_seed", "stage_seed", "stage_series_a", "stage_series_b_plus",
+] + THEME_KEYS
+
+for col in numeric_cols:
+    if col in vc_df.columns:
+        vc_df[col] = pd.to_numeric(vc_df[col], errors="coerce").fillna(0)
+
+
+default_pitch = """We are building an AI agent platform for hospital operations. Our product helps clinical teams automate admin workflows, triage patient requests, and reduce waiting times while keeping humans in the loop for safety critical decisions. We are currently pre-seed, based in London, and have £8k MRR from two pilot hospitals. We are raising £750k to expand engineering and run more NHS pilots."""
+
+
+# -------------------------------------------------------------------
+# Hero
+# -------------------------------------------------------------------
+st.markdown(f"""
+<div class="hero">
+  <span class="eyebrow">AI venture intelligence • local-first MVP</span>
+  <h1>Score startups against real investor thesis signals.</h1>
+  <p>Extract founder variables, build a VC database from public pages, tag investment sentiment by theme, and show matches as high-signal investor cards.</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown(f"""
+<div class="stat-grid">
+  <div class="metric-card">
+    <div class="label">Database</div>
+    <div class="value">{len(vc_df):,}</div>
+    <div class="note">VC profiles loaded</div>
+  </div>
+  <div class="metric-card">
+    <div class="label">Source</div>
+    <div class="value">{data_path.name}</div>
+    <div class="note">Auto-fallback enabled</div>
+  </div>
+  <div class="metric-card">
+    <div class="label">Themes</div>
+    <div class="value">{len(THEME_KEYS)}</div>
+    <div class="note">Scored like a thesis deck</div>
+  </div>
+  <div class="metric-card">
+    <div class="label">UX</div>
+    <div class="value">Card</div>
+    <div class="note">Big grades, hard scoring</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+
+tab1, tab2, tab3, tab4 = st.tabs([
+    "Founder Search",
+    "Match Cards",
+    "VC Database",
+    "Scraper Setup",
+])
+
+
+with tab1:
+    st.subheader("Founder Search")
+    st.caption("Paste a pitchbook summary. The system extracts variables and ranks investors.")
+
+    pitch_text = st.text_area("Startup pitch", value=default_pitch, height=220)
+
+    col1, col2 = st.columns([1, 1])
+    with col1:
+        run = st.button("Score investor fit", type="primary")
+    with col2:
+        st.caption("Tip: include stage, geography, ARR/MRR, raise amount, and sector.")
+
+    if run:
+        founder = extract_with_optional_ollama(pitch_text)
+        ranked = rank_vcs(founder, vc_df)
+
+        st.session_state["founder_profile"] = founder.model_dump()
+        st.session_state["ranked_matches"] = ranked.to_dict(orient="records")
+
+    founder_data = st.session_state.get("founder_profile")
+    matches = st.session_state.get("ranked_matches")
+
+    if founder_data:
+        st.markdown(f"""
+        <div class="stat-grid">
+          <div class="metric-card"><div class="label">Stage</div><div class="value">{founder_data.get("stage")}</div><div class="note">Extracted from pitch</div></div>
+          <div class="metric-card"><div class="label">Geography</div><div class="value">{founder_data.get("geography")}</div><div class="note">Market context</div></div>
+          <div class="metric-card"><div class="label">Raise</div><div class="value">${founder_data.get("raise_amount_usd_k") or 0:,.0f}k</div><div class="note">Cheque fit input</div></div>
+          <div class="metric-card"><div class="label">ARR</div><div class="value">${founder_data.get("arr_usd_k") or 0:,.0f}k</div><div class="note">MRR annualised if needed</div></div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("#### Extracted theme vector")
+        theme_rows = []
+        for k, v in founder_data.get("sector_vector", {}).items():
+            if v > 0:
+                theme_rows.append({"Theme": DISPLAY_NAMES.get(k, k), "Score": v})
+        if theme_rows:
+            st.dataframe(pd.DataFrame(theme_rows).sort_values("Score", ascending=False), use_container_width=True, hide_index=True)
+        else:
+            st.info("No clear themes detected.")
+
+    if matches:
+        st.markdown("#### Top 10 ranked investors")
+        df = pd.DataFrame(matches)
+        cols = ["grade", "firm_name", "match_score", "theme_fit", "stage_fit", "geo_fit", "check_fit", "confidence_score"]
+        st.dataframe(df[cols].head(10), use_container_width=True, hide_index=True)
+
+
+with tab2:
+    st.subheader("Match Cards")
+    st.caption("Card-game style scoring: S = elite fit, A = strong fit, B = workable, C/D = weak.")
+
+    matches = st.session_state.get("ranked_matches")
+
+    if not matches:
+        st.info("Run a founder search first.")
+    else:
+        for match in matches[:8]:
+            reasons_html = "".join(f'<span class="pill">{r}</span>' for r in match["match_reasons"])
+            gaps_html = "".join(f'<span class="gap-pill">{g}</span>' for g in match["fit_gaps"]) or '<span class="pill">No major gaps detected</span>'
+            top_themes = ", ".join(match["top_themes"]) or "No strong overlap"
+
+            st.markdown(f"""
+            <div class="match-card">
+                <div class="grade-badge">{match.get("grade", "B")}</div>
+                <div class="match-title">{match["firm_name"]}</div>
+                <div class="score-line"><span class="big-score">{match["match_score"]}%</span> match • {match["region"]} • {match["stage_focus"]} • {match["check_size"]}</div>
+
+                <div class="score-grid">
+                    <div class="mini-score"><div class="mini-label">Theme</div><div class="mini-value">{match["theme_fit"]}</div></div>
+                    <div class="mini-score"><div class="mini-label">Stage</div><div class="mini-value">{match["stage_fit"]}</div></div>
+                    <div class="mini-score"><div class="mini-label">Geo</div><div class="mini-value">{match["geo_fit"]}</div></div>
+                    <div class="mini-score"><div class="mini-label">Cheque</div><div class="mini-value">{match["check_fit"]}</div></div>
+                    <div class="mini-score"><div class="mini-label">Thesis</div><div class="mini-value">{match["semantic_fit"]}</div></div>
+                    <div class="mini-score"><div class="mini-label">Data</div><div class="mini-value">{match["confidence_score"]}/10</div></div>
+                </div>
+
+                <p><strong>Top theme overlap:</strong> {top_themes}</p>
+                <p><strong>Reasons</strong><br>{reasons_html}</p>
+                <p><strong>Gaps</strong><br>{gaps_html}</p>
+                <p class="muted"><strong>Thesis snippet:</strong> {str(match["thesis_text"])[:360]}...</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+
+with tab3:
+    st.subheader("VC Database")
+    st.caption("Generated scraper output loads here automatically when data/vc_profiles_generated.csv exists.")
+
+    search = st.text_input("Search firms, thesis, themes, region", value="")
+
+    filtered = vc_df.copy()
+    if search:
+        blob = filtered.astype(str).agg(" ".join, axis=1).str.lower()
+        filtered = filtered[blob.str.contains(search.lower(), na=False)]
+
+    st.dataframe(
+        filtered[[
+            "firm_name", "region", "stage_focus", "geo_focus", "thesis_themes",
+            "check_size_min_usd_k", "check_size_max_usd_k", "confidence_score", "website"
+        ]].head(200),
+        use_container_width=True,
+        hide_index=True,
+    )
+
+    st.markdown("#### VC Tatcard")
+    if len(filtered):
+        selected = st.selectbox("Choose investor", filtered["firm_name"].tolist())
+        row = filtered[filtered["firm_name"] == selected].iloc[0]
+
+        bars_html = ""
+        for k in THEME_KEYS:
+            val = int(row.get(k, 0) or 0)
+            if val > 0:
+                bars_html += f"""
+                <div class="bar-row">
+                  <div class="bar-label">{DISPLAY_NAMES[k]}</div>
+                  <div class="bar-bg"><div class="bar-fill" style="width:{val * 10}%"></div></div>
+                  <div class="bar-score">{val}/10</div>
+                </div>
+                """
+
+        st.markdown(f"""
+        <div class="match-card">
+            <div class="grade-badge">{int(row.get("confidence_score", 0) or 0)}</div>
+            <div class="match-title">{row["firm_name"]}</div>
+            <div class="score-line">{row.get("region","")} • {row.get("stage_focus","")} • ${row.get("check_size_min_usd_k","")}k–${row.get("check_size_max_usd_k","")}k</div>
+            <p><strong>Theme scores</strong></p>
+            {bars_html}
+            <p class="muted"><strong>Thesis snippet:</strong> {str(row.get("thesis_text",""))[:700]}...</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+
+with tab4:
+    st.subheader("Scraper Setup")
+    st.caption("Use the scraper to build a wider VC database from public pages.")
+
+    st.markdown("""
+### Run a 30-minute scrape
+
+```powershell
+conda activate venturematch
+python scripts/build_vc_database.py --minutes 30 --max-firms 150 --include-directories
+streamlit run app.py
+```
+
+### Fast test scrape
+
+```powershell
+python scripts/build_vc_database.py --minutes 2 --max-firms 10
+```
+
+### What it creates
+
+```text
+data/vc_profiles_generated.csv
+data/scrape_log.csv
+```
+
+### Current source strategy
+
+The database builder starts with:
+- London Venture Capital Network partner firms
+- VC Beast London directory
+- OpenVC London investor list
+- Innovate UK investor partners
+- UK Private Capital member directory
+- hand-picked UK, UAE, and US firms
+
+### Important
+
+The scraper reads public pages only. For production, add:
+- robots.txt checks
+- source URL evidence snippets
+- human review for low-confidence profiles
+- better duplicate detection
+- local LLM JSON extraction
+""")
